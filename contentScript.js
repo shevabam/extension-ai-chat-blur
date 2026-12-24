@@ -25,12 +25,11 @@ const SERVICES = {
     },
     perplexity: {
         matcher: () => location.hostname.includes('perplexity.ai'),
-        getItems: () => document.querySelectorAll('div[data-sidebar-session-row]:has(a[href^="/search/"]) div.whitespace-nowrap'),
+        getItems: () => document.querySelectorAll('div[data-sidebar-session-row] a[href^="/session/"] span.whitespace-nowrap'),
         hoverScope: 'div[data-sidebar-session-row]',
         getContainer: () => {
-            const first = document.querySelector('div[data-sidebar-session-row] a[href^="/search/"]');
-            const group = first?.closest('[role="group"]');
-            return group?.parentElement || group || null;
+            const first = document.querySelector('div[data-sidebar-session-row] a[href^="/session/"]');
+            return first?.closest('section')?.parentElement || null;
         },
     }
 };
