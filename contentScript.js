@@ -1,20 +1,21 @@
 const SERVICES = {
     chatgpt: {
         matcher: () => location.hostname.includes('chat.openai.com') || location.hostname.includes('chatgpt.com'),
-        getItems: () => document.querySelectorAll('nav .contents div[class~="group/nav-section"] div[class~="group/nav-list"] a[href^="/c/"]'),
-        getContainer: () => document.querySelector('nav .contents div[class~="group/nav-section"] div[class~="group/nav-list"]'),
+        getItems: () => document.querySelectorAll('aside.app-shell-left-panel div[data-sidebar-nav-list] div[data-sidebar-archive-chatgpt-id] a[href^="/c/"]'),
+        // La sidebar entière : div[data-sidebar-archive-chatgpt-id] n'enveloppe qu'une conversation
+        getContainer: () => document.querySelector('aside.app-shell-left-panel'),
     },
     gemini: {
         matcher: () => location.hostname.includes('gemini.google.com'),
-        getItems: () => document.querySelectorAll('gem-nav-list-item[data-test-id="conversation"]'),
-        getContainer: () => document.querySelector('mat-nav-list[gem-sidenav-list]'),
+        getItems: () => document.querySelectorAll('div[data-test-id="conversation"]'),
+        getContainer: () => document.querySelector('[gem-sidenav-list]'),
     },
     claude: {
         matcher: () => location.hostname.includes('claude.ai'),
-        getItems: () => document.querySelectorAll('div[data-row-key^="chat:"] a[href^="/chat/"]'),
+        getItems: () => document.querySelectorAll('[data-row-key^="chat:"] a[href^="/chat/"]'),
         getContainer: () => {
-            const first = document.querySelector('div[data-row-key^="chat:"] a[href^="/chat/"]');
-            return first ? first.closest('div[data-row-key^="chat:"]')?.parentElement : null;
+            const first = document.querySelector('[data-row-key^="chat:"] a[href^="/chat/"]');
+            return first ? first.closest('[data-row-key^="chat:"]')?.parentElement : null;
         }
     },
     deepai: {
@@ -24,12 +25,11 @@ const SERVICES = {
     },
     perplexity: {
         matcher: () => location.hostname.includes('perplexity.ai'),
-        getItems: () => document.querySelectorAll('div[data-sidebar-session-row]:has(a[href^="/search/"]) div.whitespace-nowrap'),
+        getItems: () => document.querySelectorAll('div[data-sidebar-session-row] a[href^="/session/"] span.whitespace-nowrap'),
         hoverScope: 'div[data-sidebar-session-row]',
         getContainer: () => {
-            const first = document.querySelector('div[data-sidebar-session-row] a[href^="/search/"]');
-            const group = first?.closest('[role="group"]');
-            return group?.parentElement || group || null;
+            const first = document.querySelector('div[data-sidebar-session-row] a[href^="/session/"]');
+            return first?.closest('section')?.parentElement || null;
         },
     }
 };
