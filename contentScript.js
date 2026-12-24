@@ -1,8 +1,9 @@
 const SERVICES = {
     chatgpt: {
         matcher: () => location.hostname.includes('chat.openai.com') || location.hostname.includes('chatgpt.com'),
-        getItems: () => document.querySelectorAll('nav .contents div[class~="group/nav-section"] div[class~="group/nav-list"] a[href^="/c/"]'),
-        getContainer: () => document.querySelector('nav .contents div[class~="group/nav-section"] div[class~="group/nav-list"]'),
+        getItems: () => document.querySelectorAll('aside.app-shell-left-panel div[data-sidebar-nav-list] div[data-sidebar-archive-chatgpt-id] a[href^="/c/"]'),
+        // La sidebar entière : div[data-sidebar-archive-chatgpt-id] n'enveloppe qu'une conversation
+        getContainer: () => document.querySelector('aside.app-shell-left-panel'),
     },
     gemini: {
         matcher: () => location.hostname.includes('gemini.google.com'),
