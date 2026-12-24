@@ -12,10 +12,10 @@ const SERVICES = {
     },
     claude: {
         matcher: () => location.hostname.includes('claude.ai'),
-        getItems: () => document.querySelectorAll('div[data-row-key^="chat:"] a[href^="/chat/"]'),
+        getItems: () => document.querySelectorAll('[data-row-key^="chat:"] a[href^="/chat/"]'),
         getContainer: () => {
-            const first = document.querySelector('div[data-row-key^="chat:"] a[href^="/chat/"]');
-            return first ? first.closest('div[data-row-key^="chat:"]')?.parentElement : null;
+            const first = document.querySelector('[data-row-key^="chat:"] a[href^="/chat/"]');
+            return first ? first.closest('[data-row-key^="chat:"]')?.parentElement : null;
         }
     },
     deepai: {
